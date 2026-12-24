@@ -28,6 +28,7 @@ The site is a single page (`index.html`) in English with a Spanish toggle (EN/ES
 | Social share image / touch icon | `assets/og.png`, `assets/icons/apple-touch.png` |
 | Gym screenshots | `assets/projects/gym/` |
 | Gym interactive demo | `demo/gym/` (`index.html`, `sim.css`, `sim.js`) |
+| IQTP process diagram | `work/iqtp-workflow/index.html` |
 
 ### Gym interactive demo
 
@@ -42,6 +43,10 @@ python3 -m http.server 8765
 ```
 
 Then open <http://127.0.0.1:8765/>.
+
+### IQTP process diagram
+
+`work/iqtp-workflow/` is a standalone page with the appeals-for-review workflow gathered with the attorneys before the IQTP system was built (BPMN-style SVG drawn by inline JS, with deadlines, statuses, and the open questions from the survey). It follows the site's theme and language (`?lang=es`, `?theme=dark`); the Spanish labels are the original, English is a translation. It contains no case data. The IQTP experience card links to it (`diagram` in `assets/js/content.js`).
 
 ## Custom domain
 

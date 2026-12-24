@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var theme = new URLSearchParams(location.search).get("theme");
+      if (theme !== "light" && theme !== "dark") { try { theme = localStorage.getItem("theme"); } catch (e) {} }
+      if (theme !== "light" && theme !== "dark") theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <title>IQTP appeals workflow — Angel Gabriel Rodríguez López</title>
+  <meta name="description" content="Process map of the appeals-for-review workflow at IQTP, gathered with the attorneys before the case-tracking system was built.">
+  <meta name="theme-color" content="#0d0f12">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sriracha&display=swap">
+  <link rel="stylesheet" href="../../assets/css/common.css">
+  <style>
+    @font-face { font-family: "Outfit"; font-weight: 100 900; font-display: swap; src: url("../../assets/fonts/outfit-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "Outfit"; font-weight: 100 900; font-display: swap; src: url("../../assets/fonts/outfit-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F; }
+
+    :root {
+      --bg: #ffffff; --surface: #f3f5f9; --text: #0b0e14; --muted: #4d5765; --line: #dde2ea;
+      --primary: #4d38ff; --secondary: #e0006e; --decorative: #3f9ccc; --success: #00875a; --on-primary: #ffffff;
+      --paper: #ffffff; --lane: #f8f9fc; --lane-head: #eef1f7;
+      --task: #efedff; --task-stroke: #4d38ff;
+      --gw: #fff5d6; --gw-stroke: #b88a00;
+      --timer: #fff8e8; --timer-stroke: #8a7a3a;
+      --start: #00875a; --end: #e0006e;
+      --status: #eceef2; --status-ink: #39414d;
+      --note: #fff3bf; --note-ink: #5c4a00;
+      --edge: #556070; --yes: #00875a; --no: #d1243c;
+      --sans: "Outfit", "Segoe UI", system-ui, sans-serif;
+      --spicy: "Sriracha", "Outfit", cursive;
+      --mono: ui-monospace, "SF Mono", "JetBrains Mono", Consolas, monospace;
+      color-scheme: light;
+    }
+    :root[data-theme="dark"] {
+      --bg: #0d0f12; --surface: #1a1f23; --text: #e3e6e8; --muted: #9ca8b4; --line: #2c3339;
+      --primary: #809fff; --secondary: #ff1a81; --decorative: #66aacc; --success: #00cc88; --on-primary: #0d0f12;
+      --paper: #14181d; --lane: #111519; --lane-head: #1a1f25;
+      --task: #1a2140; --task-stroke: #809fff;
+      --gw: #2b2512; --gw-stroke: #e0b84a;
+      --timer: #221f15; --timer-stroke: #c9b56a;
+      --start: #00cc88; --end: #ff1a81;
+      --status: #20262d; --status-ink: #c9d1da;
+      --note: #2e2a12; --note-ink: #f1df8a;
+      --edge: #8d99a8; --yes: #00cc88; --no: #ff6b5b;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: var(--primary); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 4px; }
+    .wrap { width: min(100% - 2rem, 78rem); margin-inline: auto; }
+
+    .site-header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .header-inner { display: flex; align-items: center; gap: 1rem; height: 4.5rem; }
+    .wordmark { font-weight: 700; font-size: 1.3rem; color: var(--primary); text-decoration: none; letter-spacing: -0.01em; white-space: nowrap; }
+    .wordmark span { font-family: var(--spicy); font-weight: 400; color: var(--secondary); margin: 0 0.1em; font-size: 0.95em; }
+    .header-tools { margin-left: auto; display: flex; align-items: center; gap: 0.5rem; }
+    .back { font-weight: 600; font-size: 0.98rem; color: var(--text); text-decoration: none; padding: 0.4rem 0.75rem; border-radius: 8px; white-space: nowrap; }
+    .back:hover { background: var(--surface); color: var(--primary); }
+    .icon-btn { width: 2.5rem; height: 2.5rem; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--text); cursor: pointer; }
+    .icon-btn:hover { background: var(--surface); }
+    .icon-btn svg { width: 1.3rem; height: 1.3rem; }
+    .icon-sun { display: none; }
+    :root[data-theme="dark"] .icon-sun { display: block; }
+    :root[data-theme="dark"] .icon-moon { display: none; }
+    .lang-btn { height: 2.5rem; border-color: var(--line); font-family: var(--sans); color: var(--text); }
+    .lang-btn:hover { border-color: var(--primary); color: var(--primary); }
+    @media (max-width: 560px) { .wordmark { display: none; } .header-tools { margin-left: 0; width: 100%; } .back { margin-right: auto; padding-left: 0; } }
+
+    .intro { padding: 2.5rem 0 0.5rem; }
+    .label { margin: 0 0 0.6rem; color: var(--secondary); font-size: 0.9rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+    h1 { margin: 0 0 0.75rem; font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.15; letter-spacing: -0.015em; }
+    .intro p { margin: 0 0 0.6rem; color: var(--muted); max-width: 48rem; }
+    .facts { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 1rem 0 0; padding: 0; }
+    .facts li { padding: 0.25rem 0.8rem; border-radius: 999px; background: var(--surface); font-size: 0.92rem; font-weight: 600; }
+    .facts b { color: var(--primary); }
+
+    .canvas { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 12px; margin-top: 1.5rem; overflow-x: auto; }
+    .canvas svg { display: block; width: 100%; min-width: 880px; height: auto; font-family: var(--sans); }
+    .scroll-hint { display: none; margin: 0.5rem 0 0; color: var(--muted); font-size: 0.9rem; }
+    @media (max-width: 920px) { .scroll-hint { display: block; } }
+
+    h2 { font-size: 1.3rem; margin: 2.5rem 0 0.9rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+    .card { background: var(--surface); border-radius: 18px; padding: 1.25rem 1.4rem; }
+    .card h3 { margin: 0 0 0.5rem; font-size: 1.05rem; }
+    .card ul { margin: 0; padding-left: 1.1rem; color: var(--muted); }
+    .card li { margin: 0.3rem 0; }
+    .card b { color: var(--text); }
+    .legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.6rem; }
+    .legend div { display: flex; align-items: center; gap: 0.6rem; color: var(--muted); font-size: 0.95rem; }
+    .legend svg { flex: none; }
+    .states { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    .state { padding: 0.25rem 0.7rem; border-radius: 999px; background: var(--status); color: var(--status-ink); font-size: 0.88rem; font-weight: 600; }
+    .state.end { background: color-mix(in srgb, var(--end) 16%, transparent); color: var(--end); }
+    .state.ok { background: color-mix(in srgb, var(--yes) 16%, transparent); color: var(--yes); }
+    .arrow { color: var(--muted); }
+    footer { margin: 2.5rem auto 3rem; color: var(--muted); font-size: 0.92rem; }
+
+    /* svg */
+    .pool { fill: none; stroke: var(--line); stroke-width: 1.5; }
+    .pool-head, .lane-head { fill: var(--lane-head); stroke: var(--line); }
+    .lane { fill: var(--lane); stroke: var(--line); }
+    .vlabel { fill: var(--text); font-size: 13px; font-weight: 700; text-anchor: middle; }
+    .task rect { fill: var(--task); stroke: var(--task-stroke); stroke-width: 2; }
+    .task text { fill: var(--text); font-size: 13px; font-weight: 600; text-anchor: middle; }
+    .task .ico { fill: none; stroke: var(--task-stroke); stroke-width: 1.6; }
+    .task .ico-fill { fill: var(--task-stroke); }
+    .gw path { fill: var(--gw); stroke: var(--gw-stroke); stroke-width: 2; }
+    .gw-label { fill: var(--text); font-size: 12.5px; font-weight: 600; text-anchor: end; }
+    .gw-merge circle { fill: none; stroke: var(--gw-stroke); stroke-width: 2.5; }
+    .timer circle, .link circle { fill: var(--timer); stroke: var(--timer-stroke); stroke-width: 1.8; }
+    .timer .hand { stroke: var(--timer-stroke); stroke-width: 1.8; fill: none; stroke-linecap: round; }
+    .timer-label { fill: var(--text); font-size: 12.5px; font-weight: 700; }
+    .link .throw { fill: var(--timer-stroke); }
+    .link .catch { fill: none; stroke: var(--timer-stroke); stroke-width: 1.6; }
+    .link-label { fill: var(--muted); font-size: 12px; font-weight: 700; text-anchor: middle; }
+    .start { fill: color-mix(in srgb, var(--start) 25%, var(--paper)); stroke: var(--start); stroke-width: 2.5; }
+    .end { fill: color-mix(in srgb, var(--end) 25%, var(--paper)); stroke: var(--end); stroke-width: 4; }
+    .ev-label { fill: var(--muted); font-size: 12px; font-weight: 600; text-anchor: middle; }
+    .edge { fill: none; stroke: var(--edge); stroke-width: 1.8; }
+    .head { fill: var(--edge); }
+    .yes { fill: var(--yes); font-size: 12px; font-weight: 700; }
+    .no { fill: var(--no); font-size: 12px; font-weight: 700; }
+    .assoc { stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 2 4; fill: none; }
+    .status rect { fill: var(--status); stroke: none; }
+    .status text { fill: var(--status-ink); font-size: 12px; text-anchor: middle; }
+    .note rect { fill: var(--note); stroke: color-mix(in srgb, var(--note-ink) 35%, transparent); stroke-width: 1; }
+    .note text { fill: var(--note-ink); font-size: 12.5px; }
+    .note .t { font-weight: 700; font-size: 13px; }
+    .note .brace { fill: none; stroke: var(--note-ink); stroke-width: 1.6; }
+  </style>
+</head>
+<body>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="wordmark" href="../../">Angel<span>✦</span>Rodríguez</a>
+    <div class="header-tools">
+      <a class="back" id="back" href="../../#iqtp"></a>
+      <button class="lang-btn" type="button" id="lang-btn"></button>
+      <button class="icon-btn" type="button" id="theme-btn">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/></svg>
+      </button>
+    </div>
+  </div></header>
+  <main id="app" class="wrap"></main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var lang = new URLSearchParams(location.search).get("lang");
+  if (lang !== "en" && lang !== "es") { try { lang = localStorage.getItem("lang"); } catch (e) {} }
+  lang = lang === "es" ? "es" : "en";
+
+  // L(spanish, english): the source diagram is in Spanish; English is a translation.
+  function L(es, en) { return lang === "es" ? es : (en === undefined ? es : en); }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+
+  var ICON = {
+    user: '<g transform="translate(-4 -4)"><circle class="ico" cx="12" cy="8" r="4"/><path class="ico" d="M4 20c1-4 4-6 8-6s7 2 8 6"/></g>',
+    service: '<g transform="translate(-4 -4)"><circle class="ico" cx="12" cy="12" r="3.2"/><path class="ico" d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></g>',
+    send: '<g transform="translate(-4 -4)"><path class="ico-fill" d="M3 6h18v12H3z"/><path d="M3 6l9 7 9-7" fill="none" stroke="var(--task)" stroke-width="1.6"/></g>',
+    receive: '<g transform="translate(-4 -4)"><path class="ico" d="M3 6h18v12H3z"/><path class="ico" d="M3 6l9 7 9-7"/></g>'
+  };
+
+  function buildFlow() {
+    var out = [];
+    function lines(text, x, y, gap, cls) {
+      return text.split("\n").map(function (t, i) { return '<text x="' + x + '" y="' + (y + i * gap) + '"' + (cls ? ' class="' + cls + '"' : "") + ">" + esc(t) + "</text>"; }).join("");
+    }
+    var W = 190, H = 64;
+    function task(cx, cy, text, kind) {
+      out.push('<g class="task"><rect x="' + (cx - W / 2) + '" y="' + (cy - H / 2) + '" width="' + W + '" height="' + H + '" rx="12"/>' +
+        '<g transform="translate(' + (cx - W / 2 + 10) + " " + (cy - H / 2 + 8) + ') scale(.8)">' + ICON[kind] + "</g>" +
+        lines(text, cx + 6, cy + (text.indexOf("\n") > -1 ? -3 : 5), 17) + "</g>");
+      return { cx: cx, cy: cy, top: cy - H / 2, bottom: cy + H / 2, left: cx - W / 2, right: cx + W / 2 };
+    }
+    function gw(cx, cy, label, merge) {
+      var r = 26;
+      out.push('<g class="gw' + (merge ? " gw-merge" : "") + '"><path d="M' + cx + " " + (cy - r) + " L" + (cx + r) + " " + cy + " L" + cx + " " + (cy + r) + " L" + (cx - r) + " " + cy + ' Z"/>' +
+        (merge ? '<circle cx="' + cx + '" cy="' + cy + '" r="10"/>' : "") + "</g>");
+      if (label) out.push(lines(label, cx - 34, cy - 4, 15, "gw-label"));
+      return { cx: cx, cy: cy, top: cy - r, bottom: cy + r, left: cx - r, right: cx + r };
+    }
+    function timer(cx, cy, label) {
+      out.push('<g class="timer"><circle cx="' + cx + '" cy="' + cy + '" r="17"/><circle cx="' + cx + '" cy="' + cy + '" r="13"/>' +
+        '<path class="hand" d="M' + cx + " " + (cy - 8) + " L" + cx + " " + cy + " L" + (cx + 6) + " " + (cy + 3) + '"/></g>');
+      out.push('<text class="timer-label" x="' + (cx + 26) + '" y="' + (cy + 5) + '">' + esc(label) + "</text>");
+      return { cx: cx, cy: cy, top: cy - 17, bottom: cy + 17, left: cx - 17, right: cx + 17 };
+    }
+    function link(cx, cy, n, mode, label) {
+      var arrowPath = "M" + (cx - 7) + " " + (cy - 3) + " h7 v-5 l8 8 l-8 8 v-5 h-7 z";
+      out.push('<g class="link"><circle cx="' + cx + '" cy="' + cy + '" r="17"/><circle cx="' + cx + '" cy="' + cy + '" r="13"/>' +
+        '<path class="' + mode + '" d="' + arrowPath + '"/></g>' +
+        '<text class="link-label" x="' + cx + '" y="' + (cy + 34) + '">' + n + "</text>" +
+        (label ? '<text class="ev-label" x="' + cx + '" y="' + (cy + 49) + '">' + esc(label) + "</text>" : ""));
+      return { cx: cx, cy: cy, top: cy - 17, bottom: cy + 17, left: cx - 17, right: cx + 17 };
+    }
+    function edge(pts, label, cls, lx, ly) {
+      out.push('<path class="edge" d="M' + pts.map(function (p) { return p[0] + " " + p[1]; }).join(" L") + '" marker-end="url(#arr)"/>');
+      if (label) out.push('<text class="' + cls + '" x="' + lx + '" y="' + ly + '">' + esc(label) + "</text>");
+    }
+    var ST = L("Estatus: ", "Status: ");
+    function status(x, y, text, w, from) {
+      text = ST + text;
+      var parts = text.split("\n"), h = 18 + parts.length * 15;
+      out.push('<g class="status"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="6"/>' + lines(text, x + w / 2, y + 22, 15) + "</g>");
+      if (from) {
+        var ax = from[0] < x ? x : x + w, ay = y + h / 2;
+        if (from[2] === "v") { ax = x + w / 2; ay = from[1] < y ? y : y + h; }
+        out.push('<path class="assoc" d="M' + from[0] + " " + from[1] + " L" + ax + " " + ay + '"/>');
+      }
+    }
+    function plain(x, y, text, w) {
+      out.push('<g class="status"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="33" rx="6"/>' + lines(text, x + w / 2, y + 22, 15) + "</g>");
+    }
+    var YES = L("Sí", "Yes"), NO = "No";
+    function days(n) { return n + L(" días", " days"); }
+
+    // frame
+    var X0 = 20, X1 = 1180, Y0 = 20, L1 = 200, Y1 = 2080;
+    out.push('<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0 L10 5 L0 10 z"/></marker></defs>');
+    out.push('<rect class="pool-head" x="' + X0 + '" y="' + Y0 + '" width="36" height="' + (Y1 - Y0) + '"/>');
+    out.push('<text class="vlabel" transform="translate(' + (X0 + 23) + " " + ((Y0 + Y1) / 2) + ') rotate(-90)">' + esc(L("Control de Recursos de Revisión", "Appeals for review: case control")) + "</text>");
+    out.push('<rect class="lane" x="' + (X0 + 36) + '" y="' + Y0 + '" width="' + (X1 - X0 - 36) + '" height="' + (L1 - Y0) + '"/>');
+    out.push('<rect class="lane" x="' + (X0 + 36) + '" y="' + L1 + '" width="' + (X1 - X0 - 36) + '" height="' + (Y1 - L1) + '"/>');
+    out.push('<rect class="lane-head" x="' + (X0 + 36) + '" y="' + Y0 + '" width="34" height="' + (L1 - Y0) + '"/>');
+    out.push('<rect class="lane-head" x="' + (X0 + 36) + '" y="' + L1 + '" width="34" height="' + (Y1 - L1) + '"/>');
+    out.push('<text class="vlabel" transform="translate(' + (X0 + 58) + " " + ((Y0 + L1) / 2) + ') rotate(-90)">' + esc(L("Coordinador RR", "Coordinator")) + "</text>");
+    out.push('<text class="vlabel" transform="translate(' + (X0 + 58) + " " + ((L1 + Y1) / 2) + ') rotate(-90)">' + esc(L("Abogado proyectista", "Case attorney")) + "</text>");
+    out.push('<rect class="pool" x="' + X0 + '" y="' + Y0 + '" width="' + (X1 - X0) + '" height="' + (Y1 - Y0) + '" rx="4"/>');
+
+    // lane 1: coordinator
+    var C = 700;
+    out.push('<circle class="start" cx="140" cy="120" r="18"/><text class="ev-label" x="140" y="158">' + L("Inicio", "Start") + "</text>");
+    var t1 = task(280, 120, L("Registrar recurso\nde revisión", "Register the\nappeal"), "user");
+    var t2 = task(490, 120, L("Generar acuerdo\nde radicación", "Issue the\nfiling order"), "user");
+    var t3 = task(C, 120, L("Turnar recurso\nde revisión", "Assign the appeal\nto an attorney"), "user");
+    edge([[158, 120], [t1.left, 120]]);
+    edge([[t1.right, 120], [t2.left, 120]]);
+    edge([[t2.right, 120], [t3.left, 120]]);
+    status(860, 44, L("Por notificar", "To notify"), 180, [t3.right, 100]);
+
+    // lane 2: case attorney
+    var t4 = task(C, 270, L("Listar recursos\nde revisión", "List assigned\nappeals"), "service");
+    edge([[C, t3.bottom], [C, t4.top]]);
+    status(360, 250, L("Admisión ·\nPrevención · Desecha", "Admission ·\nCorrection · Dismissed"), 190, [t4.left, 270]);
+
+    var g1 = gw(C, 370, L("¿Realizar\nprevención?", "Request a\ncorrection?"));
+    edge([[C, t4.bottom], [C, g1.top]]);
+
+    var P = 1000;
+    var tm5 = timer(P, 370, days(5));
+    edge([[g1.right, 370], [tm5.left, 370]], YES, "yes", 740, 360);
+    status(780, 300, L("Prevención", "Correction"), 160, [800, 370, "v"]);
+    var t5 = task(P, 450, L("Validar contestación\ndel recurrente", "Review the\nappellant's reply"), "user");
+    edge([[P, tm5.bottom], [P, t5.top]]);
+    var g2 = gw(P, 545, L("¿Subsana\nprevención?", "Corrected?"));
+    edge([[P, t5.bottom], [P, g2.top]]);
+    var lk2a = link(1120, 545, "2", "throw");
+    edge([[g2.right, 545], [lk2a.left, 545]], NO, "no", 1040, 535);
+    status(1052, 595, L("Desecha", "Dismissed"), 120, [1112, 585, "v"]);
+
+    var g3 = gw(C, 620, "", true);
+    edge([[C, g1.bottom], [C, g3.top]], NO, "no", C + 8, g1.bottom + 18);
+    edge([[P, g2.bottom], [P, 620], [g3.right, 620]], YES, "yes", P + 8, g2.bottom + 18);
+
+    var t6 = task(C, 700, L("Notificar admisión\na las partes", "Notify the parties\nof admission"), "send");
+    edge([[C, g3.bottom], [C, t6.top]]);
+    status(430, 662, L("Admitido", "Admitted"), 150, [t6.left, 690]);
+    plain(430, 712, L("Plazo: 40 días", "Deadline: 40 days"), 150);
+    out.push('<path class="assoc" d="M' + t6.left + ' 712 L580 728"/>');
+
+    var tm7 = timer(C, 790, days(7));
+    edge([[C, t6.bottom], [C, tm7.top]]);
+    var g4 = gw(C, 860, L("¿Existe contestación\ndel SO?", "Did the agency\nreply?"));
+    edge([[C, tm7.bottom], [C, g4.top]]);
+    var lk1a = link(880, 860, "1", "throw", L("a cierre de instrucción", "to closing"));
+    edge([[g4.right, 860], [lk1a.left, 860]], NO, "no", 745, 850);
+
+    var t7 = task(C, 950, L("Notificar al recurrente\nla contestación", "Send the agency's\nreply to the appellant"), "send");
+    edge([[C, g4.bottom], [C, t7.top]], YES, "yes", C + 8, g4.bottom + 18);
+    status(960, 932, L("En sustanciación", "In proceedings"), 190, [t7.right, 950]);
+
+    var tm3 = timer(C, 1040, days(3));
+    edge([[C, t7.bottom], [C, tm3.top]]);
+    var g5 = gw(C, 1110, L("¿Contesta el\nrecurrente?", "Does the\nappellant reply?"));
+    edge([[C, tm3.bottom], [C, g5.top]]);
+    var lk2b = link(880, 1110, "2", "throw");
+    edge([[g5.right, 1110], [lk2b.left, 1110]], NO, "no", 745, 1100);
+    status(960, 1080, L("Resuelto\nsin cumplimiento", "Resolved,\nno compliance"), 170, [lk2b.right, 1110]);
+
+    var t8 = task(C, 1200, L("Validar contestación\ndel recurrente", "Review the\nappellant's reply"), "receive");
+    edge([[C, g5.bottom], [C, t8.top]], YES, "yes", C + 8, g5.bottom + 18);
+    status(960, 1182, L("Contestado", "Replied"), 170, [t8.right, 1200]);
+
+    var g6 = gw(C, 1290, L("¿Generar\nampliación?", "Extend the\ndeadline?"));
+    edge([[C, t8.bottom], [C, g6.top]]);
+    var tm20 = timer(880, 1290, days(20));
+    edge([[g6.right, 1290], [tm20.left, 1290]], YES, "yes", 745, 1280);
+
+    var t9 = task(C, 1390, L("Realizar cierre\nde instrucción", "Close the\ninvestigation"), "user");
+    edge([[C, g6.bottom], [C, t9.top]], NO, "no", C + 8, g6.bottom + 18);
+    edge([[880, tm20.bottom], [880, 1390], [t9.right, 1390]]);
+    var lk1b = link(470, 1390, "1", "catch");
+    edge([[lk1b.right, 1390], [t9.left, 1390]]);
+    status(385, 1300, L("Cierre\nde la instrucción", "Investigation\nclosed"), 170, [470, lk1b.top, "v"]);
+
+    var t10 = task(C, 1490, L("Generar resolución", "Draft the ruling"), "user");
+    edge([[C, t9.bottom], [C, t10.top]]);
+    status(960, 1472, L("En resolución", "Ruling in progress"), 170, [t10.right, 1490]);
+
+    var t11 = task(C, 1590, L("Notificar resolución", "Notify the ruling"), "send");
+    edge([[C, t10.bottom], [C, t11.top]]);
+    status(960, 1572, L("Resuelto", "Resolved"), 170, [t11.right, 1590]);
+
+    var g7 = gw(C, 1680, L("¿Requiere\ncumplimiento?", "Compliance\nrequired?"));
+    edge([[C, t11.bottom], [C, g7.top]]);
+    var lk2c = link(880, 1680, "2", "throw");
+    edge([[g7.right, 1680], [lk2c.left, 1680]], NO, "no", 745, 1670);
+    status(960, 1650, L("Resuelto\nsin cumplimiento", "Resolved,\nno compliance"), 170, [lk2c.right, 1680]);
+
+    var t12 = task(C, 1780, L("Realizar cumplimiento", "Follow up compliance"), "user");
+    edge([[C, g7.bottom], [C, t12.top]], YES, "yes", C + 8, g7.bottom + 18);
+    status(420, 1762, L("En cumplimiento", "In compliance"), 170, [t12.left, 1780]);
+
+    var g8 = gw(C, 1880, L("¿Da cumplimiento\nla autoridad?", "Did the agency\ncomply?"));
+    edge([[C, t12.bottom], [C, g8.top]]);
+    edge([[g8.right, 1880], [860, 1880], [860, 1770], [t12.right, 1770]], NO, "no", 868, 1830);
+
+    out.push('<circle class="end" cx="' + C + '" cy="2010" r="20"/><text class="ev-label" x="' + C + '" y="2050">' + L("Fin", "End") + "</text>");
+    edge([[C, g8.bottom], [C, 1990]], YES, "yes", C + 8, g8.bottom + 18);
+    status(430, 1932, L("Cumplimentado", "Complied"), 180, [C - 2, 1950]);
+    var lk2d = link(540, 2010, "2", "catch");
+    edge([[lk2d.right, 2010], [C - 20, 2010]]);
+
+    // open questions written by hand on the printed survey
+    function note(x, y, w, h, title, items) {
+      out.push('<g class="note"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="6"/>' + lines(title, x + 14, y + 24, 16, "t"));
+      if (items) {
+        var top = y + 24 + title.split("\n").length * 16 + 6;
+        var bx = x + 18, b0 = top - 4, b1 = top + items.length * 20 - 10, bm = (b0 + b1) / 2;
+        out.push('<path class="brace" d="M' + (bx + 8) + " " + b0 + " C" + bx + " " + b0 + " " + (bx + 4) + " " + (bm - 6) + " " + (bx - 4) + " " + bm + " C" + (bx + 4) + " " + (bm + 6) + " " + bx + " " + b1 + " " + (bx + 8) + " " + b1 + '"/>');
+        items.forEach(function (it, i) { out.push('<text x="' + (x + 34) + '" y="' + (top + 8 + i * 20) + '">' + esc(it) + "</text>"); });
+      }
+      out.push("</g>");
+    }
+    note(110, 820, 300, 172, L("Pendiente: ¿notificar al\ntercero interesado?", "Open: notify the\nthird party too?"),
+      L("Admisión|Lo contestado por el SO|Audiencia / alegatos / pruebas|Resolución|Cumplimiento", "Admission|The agency's reply|Hearing / arguments / evidence|Ruling|Compliance").split("|"));
+    note(900, 1740, 260, 92, L("Pendiente: posibilidad de\ncomunicarse con el SO antes\nde dictar el cumplimiento", "Open: allow contacting\nthe agency before\nordering compliance"));
+
+    return '<svg viewBox="0 0 1200 2100" role="img" aria-labelledby="flow-title"><title id="flow-title">' +
+      esc(L("Diagrama de flujo del Control de Recursos de Revisión", "Flowchart of the appeals-for-review case control process")) + "</title>" + out.join("") + "</svg>";
+  }
+
+  function legend() {
+    var box = '<rect x="2" y="6" width="32" height="24" rx="5"/>';
+    var items = [
+      ['<circle class="start" cx="18" cy="18" r="12"/>', L("Inicio del proceso", "Process start")],
+      ['<circle class="end" cx="18" cy="18" r="12"/>', L("Fin del proceso", "Process end")],
+      ['<g class="task">' + box + '<g transform="translate(9 9) scale(.6)">' + ICON.user + "</g></g>", L("Tarea de un usuario", "Task done by a person")],
+      ['<g class="task">' + box + '<g transform="translate(9 9) scale(.6)">' + ICON.service + "</g></g>", L("Tarea del sistema", "Task done by the system")],
+      ['<g class="task">' + box + '<g transform="translate(9 9) scale(.6)">' + ICON.send + "</g></g>", L("Notificación enviada", "Notice sent")],
+      ['<g class="task">' + box + '<g transform="translate(9 9) scale(.6)">' + ICON.receive + "</g></g>", L("Contestación recibida", "Reply received")],
+      ['<g class="gw"><path d="M18 4 L32 18 L18 32 L4 18 Z"/></g>', L("Decisión (sí / no)", "Decision (yes / no)")],
+      ['<g class="gw gw-merge"><path d="M18 4 L32 18 L18 32 L4 18 Z"/><circle cx="18" cy="18" r="6"/></g>', L("Unión de caminos", "Paths merge")],
+      ['<g class="timer"><circle cx="18" cy="18" r="13"/><circle cx="18" cy="18" r="9.5"/><path class="hand" d="M18 12 L18 18 L22 20"/></g>', L("Plazo (espera de días)", "Deadline (wait in days)")],
+      ['<g class="link"><circle cx="18" cy="18" r="13"/><path class="throw" d="M12 15 h6 v-4 l6 7 l-6 7 v-4 h-6 z"/></g>', L("Salto a un conector (1 o 2)", "Jump to a connector (1 or 2)")],
+      ['<g class="status"><rect x="2" y="9" width="32" height="18" rx="4"/></g>', L("Estatus que toma el expediente", "Status the case file takes")],
+      ['<g class="note"><rect x="2" y="6" width="32" height="24" rx="4"/></g>', L("Punto abierto del levantamiento", "Open question from the survey")]
+    ];
+    return items.map(function (l) { return '<div><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">' + l[0] + "</svg>" + esc(l[1]) + "</div>"; }).join("");
+  }
+
+  function li(arr) { return arr.map(function (x) { return "<li>" + x + "</li>"; }).join(""); }
+
+  function render() {
+    root.setAttribute("lang", lang);
+    document.title = L("Flujo de recursos de revisión del IQTP", "IQTP appeals workflow") + " — Angel Gabriel Rodríguez López";
+    document.getElementById("back").textContent = L("← Volver al portafolio", "← Back to the portfolio");
+    var lb = document.getElementById("lang-btn");
+    lb.textContent = lang === "es" ? "EN" : "ES";
+    lb.setAttribute("aria-label", L("View in English", "Ver en español"));
+    var dark = root.getAttribute("data-theme") === "dark";
+    document.getElementById("theme-btn").setAttribute("aria-label", dark ? L("Cambiar a tema claro", "Switch to light theme") : L("Cambiar a tema oscuro", "Switch to dark theme"));
+
+    var states = [["Por notificar", "To notify"], ["Prevención", "Correction"], ["Admitido", "Admitted"], ["En sustanciación", "In proceedings"], ["Contestado", "Replied"], ["Cierre de la instrucción", "Investigation closed"], ["En resolución", "Ruling in progress"], ["Resuelto", "Resolved"], ["En cumplimiento", "In compliance"]];
+
+    document.getElementById("app").innerHTML =
+      '<section class="intro">' +
+        '<p class="label">' + L("IQTP · Levantamiento de proceso", "IQTP · Process discovery") + "</p>" +
+        "<h1>" + L("Control de Recursos de Revisión", "How an appeal moves through the institute") + "</h1>" +
+        "<p>" + L(
+          "Antes de escribir código, levanté con los abogados cómo trabajan un recurso de revisión: quién hace cada paso, qué decide, cuántos días hay para cada cosa y qué estatus toma el expediente. Con este diagrama se definieron los roles, los estatus y los plazos que hoy maneja el sistema.",
+          "Before writing any code, I mapped with the attorneys how they handle an appeal for review: who does each step, what they decide, how many days each stage allows, and which status the case file takes. This diagram defined the roles, statuses, and deadlines the system now enforces.") + "</p>" +
+        "<p>" + L(
+          "Cada tarea muestra el estatus del expediente; las notas amarillas son preguntas que quedaron abiertas en el levantamiento.",
+          "Each task shows the case file's status; the yellow notes are questions left open during the survey. The original was drawn in Spanish; this is a translation (switch to ES to see the original labels).") + "</p>" +
+        '<ul class="facts">' +
+          "<li><b>2</b> " + L("roles", "roles") + "</li>" +
+          "<li><b>7</b> " + L("decisiones", "decisions") + "</li>" +
+          "<li><b>5</b> " + L("plazos legales", "legal deadlines") + "</li>" +
+          "<li><b>12</b> " + L("estatus del expediente", "case statuses") + "</li>" +
+        "</ul>" +
+      "</section>" +
+      '<div class="canvas">' + buildFlow() + "</div>" +
+      '<p class="scroll-hint">' + L("Desliza horizontalmente para ver el diagrama completo.", "Scroll sideways to see the whole diagram.") + "</p>" +
+
+      "<h2>" + L("Ciclo de estatus del expediente", "Case file status cycle") + "</h2>" +
+      '<div class="card"><div class="states">' +
+        states.map(function (s) { return '<span class="state">' + L(s[0], s[1]) + '</span><span class="arrow" aria-hidden="true">→</span>'; }).join("") +
+        '<span class="state ok">' + L("Cumplimentado", "Complied") + "</span>" +
+      '</div><p style="margin:0.8rem 0 0;color:var(--muted)">' + L(
+        'Terminan antes: <span class="state end">Desecha</span> si no se subsana la prevención, y <span class="state end">Resuelto sin cumplimiento</span> si el recurrente no contesta o la resolución no requiere cumplimiento.',
+        'Early exits: <span class="state end">Dismissed</span> when the correction is not made, and <span class="state end">Resolved, no compliance</span> when the appellant does not reply or the ruling needs no compliance.') + "</p></div>" +
+
+      "<h2>" + L("Reglas clave", "Key rules") + "</h2>" +
+      '<div class="grid">' +
+        '<div class="card"><h3>' + L("Plazos", "Deadlines") + "</h3><ul>" + li(L(
+          "<b>5 días</b> para que el recurrente subsane la prevención.|<b>40 días</b> para resolver, desde la admisión.|<b>7 días</b> para que el sujeto obligado conteste.|<b>3 días</b> para que el recurrente responda a la contestación.|<b>20 días</b> adicionales si se genera ampliación.",
+          "<b>5 days</b> for the appellant to correct the filing.|<b>40 days</b> to rule, counted from admission.|<b>7 days</b> for the agency to reply.|<b>3 days</b> for the appellant to answer that reply.|<b>20 more days</b> if the deadline is extended.").split("|")) + "</ul></div>" +
+        '<div class="card"><h3>' + L("Decisiones", "Decisions") + "</h3><ul>" + li(L(
+          "¿Realizar prevención? → si no se subsana, se <b>desecha</b>.|¿Existe contestación del SO? → si no, se pasa directo al <b>cierre de instrucción</b>.|¿Contesta el recurrente? → si no, <b>resuelto sin cumplimiento</b>.|¿Da cumplimiento la autoridad? → se repite hasta que cumpla.",
+          "Request a correction? → if it is not made, the appeal is <b>dismissed</b>.|Did the agency reply? → if not, it goes straight to <b>closing</b>.|Does the appellant reply? → if not, <b>resolved, no compliance</b>.|Did the agency comply? → follow-up repeats until it does.").split("|")) + "</ul></div>" +
+        '<div class="card"><h3>' + L("Roles", "Roles") + "</h3><ul>" + li(L(
+          "<b>Coordinador RR:</b> registra el recurso, genera el acuerdo de radicación y lo turna.|<b>Abogado proyectista:</b> lleva el expediente desde la admisión hasta el cumplimiento.",
+          "<b>Coordinator:</b> registers the appeal, issues the filing order, and assigns it.|<b>Case attorney:</b> carries the case file from admission to compliance.").split("|")) + "</ul></div>" +
+      "</div>" +
+
+      "<h2>" + L("Simbología", "Legend") + "</h2>" +
+      '<div class="card legend">' + legend() + "</div>" +
+
+      "<h2>" + L("Glosario", "Glossary") + "</h2>" +
+      '<div class="card"><ul>' + li(L(
+        "<b>RR:</b> recurso de revisión.|<b>SO:</b> sujeto obligado (la autoridad a la que se le pidió la información).|<b>Tercero interesado:</b> persona ajena al recurso a quien puede afectar la resolución.|<b>Conectores 1 y 2:</b> saltos dentro del diagrama. El 1 lleva al cierre de instrucción; el 2 lleva al fin del proceso.",
+        "<b>Appeal for review (recurso de revisión):</b> the appeal a person files when a public body denies or ignores a request for information.|<b>Agency (sujeto obligado):</b> the public body that received the information request.|<b>Prevention (prevención):</b> a request to the appellant to correct or complete the appeal.|<b>Connectors 1 and 2:</b> jumps inside the diagram. 1 leads to closing the investigation; 2 leads to the end.").split("|")) + "</ul></div>" +
+
+      "<footer>" + L(
+        "Transcrito del diagrama impreso del levantamiento, con sus anotaciones a mano. No contiene datos de expedientes.",
+        "Transcribed from the printed survey diagram, including its handwritten notes. It contains no case data.") + "</footer>";
+  }
+
+  document.getElementById("lang-btn").addEventListener("click", function () {
+    lang = lang === "es" ? "en" : "es";
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    var url = new URL(location.href);
+    if (url.searchParams.has("lang")) { url.searchParams.set("lang", lang); history.replaceState(null, "", url); }
+    render();
+  });
+  document.getElementById("theme-btn").addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    document.querySelector('meta[name="theme-color"]').setAttribute("content", next === "dark" ? "#0d0f12" : "#ffffff");
+    render();
+  });
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", root.getAttribute("data-theme") === "dark" ? "#0d0f12" : "#ffffff");
+  render();
+})();
+</script>
+</body>
+</html>

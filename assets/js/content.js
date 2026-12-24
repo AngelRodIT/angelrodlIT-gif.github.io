@@ -21,6 +21,7 @@ window.SITE = {
       {
         id: "iqtp",
         tone: "ok",
+        diagram: "work/iqtp-workflow/",
         stack: ["Python", "FastAPI", "PostgreSQL", "Vue 3", "Docker", "Linux", "HTTPS"]
       },
       {
@@ -31,6 +32,14 @@ window.SITE = {
     ],
     projects: [
       {
+        id: "gym",
+        tone: "done",
+        repo: "https://github.com/angelrodlIT-gif/gym-management-system-biometric",
+        stack: ["C#", ".NET Framework 4.8", "WPF", "SQL Server", "DigitalPersona SDK"],
+        gallery: true,
+        demo: "demo/gym/"
+      },
+      {
         id: "techcards",
         tone: "ok",
         repo: "https://github.com/angelrodlIT-gif/techcards-srs",
@@ -40,14 +49,6 @@ window.SITE = {
         id: "aws-notary",
         tone: "done",
         stack: ["EC2", "EBS", "VPC", "S3", "Systems Manager", "IAM", "Budgets", "Docker Compose", "Nginx", "Cloudflare"]
-      },
-      {
-        id: "gym",
-        tone: "done",
-        repo: "https://github.com/angelrodlIT-gif/gym-management-system-biometric",
-        stack: ["C#", ".NET Framework 4.8", "WPF", "SQL Server", "DigitalPersona SDK"],
-        gallery: true,
-        demo: "demo/gym/"
       }
     ],
     gallery: [
@@ -166,6 +167,11 @@ window.SITE = {
         note: "Commissioned by the institute's director",
         dates: "Sep – Nov 2026",
         status: "In production",
+        diagram: {
+          title: "Process map, before the code",
+          text: "Before building, I mapped with the attorneys how an appeal moves through the institute: 2 roles, 7 decisions, 5 legal deadlines, and the 12 statuses a case file can take.",
+          cta: "See the workflow diagram"
+        },
         bullets: [
           "Replaced an online Excel tracker with a system that manages 1,300–1,500 case files a year: it records cases, filings, notifications, and consolidations, with procedural status and a history of every change.",
           "Designed the backend with role-based permissions, secure sessions, and a PostgreSQL schema of 20+ tables, with versioned migrations (SHA-256 checksums, advisory locks) and tests against a real PostgreSQL instance.",
@@ -188,6 +194,16 @@ window.SITE = {
     ],
     projects: [
       {
+        title: "Gym management system",
+        subtitle: "Open source · biometric access",
+        dates: "Feb – Jun 2025",
+        status: "Completed",
+        bullets: [
+          "Desktop system for memberships, billing, and access control, built together with a gym in a real-world setting.",
+          "3-layer architecture, 1:N biometric identification (DigitalPersona U.are.U 4500) with an in-memory template cache, and atomic billing with row locking (UPDLOCK, ROWLOCK)."
+        ]
+      },
+      {
         title: "TechCards SRS",
         subtitle: "Spaced-repetition REST API",
         dates: "Nov 2026 – present",
@@ -206,16 +222,6 @@ window.SITE = {
         bullets: [
           "Built the demo infrastructure on an EC2 instance (Amazon Linux 2023, us-east-2) with Docker Compose (app, PostgreSQL, Nginx, and GoTrue), an encrypted EBS volume, and two private S3 buckets.",
           "Locked down the network surface: Security Groups allow only ports 80 and 443 from Cloudflare IPs (SSL Full strict), no SSH; administration through Session Manager, secrets in Parameter Store, a dedicated IAM role, and cost alerts with AWS Budgets."
-        ]
-      },
-      {
-        title: "Gym management system",
-        subtitle: "Open source · biometric access",
-        dates: "Feb – Jun 2025",
-        status: "Completed",
-        bullets: [
-          "Desktop system for memberships, billing, and access control, built together with a gym in a real-world setting.",
-          "3-layer architecture, 1:N biometric identification (DigitalPersona U.are.U 4500) with an in-memory template cache, and atomic billing with row locking (UPDLOCK, ROWLOCK)."
         ]
       }
     ],
@@ -346,6 +352,11 @@ window.SITE = {
         note: "Proyecto por encargo del director del instituto",
         dates: "Sep. – Nov. 2026",
         status: "En producción",
+        diagram: {
+          title: "Mapa del proceso, antes del código",
+          text: "Antes de construir, levanté con los abogados cómo avanza un recurso de revisión: 2 roles, 7 decisiones, 5 plazos legales y los 12 estatus que puede tomar un expediente.",
+          cta: "Ver el diagrama del flujo"
+        },
         bullets: [
           "Reemplacé el control en Excel en línea por un sistema que gestiona entre 1,300 y 1,500 expedientes al año: registra expedientes, actuaciones, notificaciones y acumulaciones, con estado procesal e historial de cada cambio.",
           "Diseñé el backend con permisos por rol, sesiones seguras y un esquema PostgreSQL de más de 20 tablas, con migraciones versionadas (checksums SHA-256, advisory locks) y pruebas contra PostgreSQL real.",
@@ -368,6 +379,16 @@ window.SITE = {
     ],
     projects: [
       {
+        title: "Sistema de gestión de gimnasio",
+        subtitle: "Open source · acceso biométrico",
+        dates: "Feb. – Jun. 2025",
+        status: "Concluido",
+        bullets: [
+          "Sistema de escritorio para membresías, cobranza y control de accesos, desarrollado junto con un gimnasio en un entorno real.",
+          "Arquitectura de 3 capas, identificación biométrica 1:N (DigitalPersona U.are.U 4500) con caché de plantillas en memoria y cobranza atómica con bloqueo de fila (UPDLOCK, ROWLOCK)."
+        ]
+      },
+      {
         title: "TechCards SRS",
         subtitle: "API REST de repaso espaciado",
         dates: "Nov. 2026 – actualidad",
@@ -386,16 +407,6 @@ window.SITE = {
         bullets: [
           "Monté la infraestructura de la demo en una instancia EC2 (Amazon Linux 2023, us-east-2) con Docker Compose (app, PostgreSQL, Nginx y GoTrue), volumen EBS cifrado y dos buckets S3 privados.",
           "Cerré la superficie de red: Security Groups solo a los puertos 80 y 443 desde IPs de Cloudflare (SSL Full strict), sin SSH; administración con Session Manager, secretos en Parameter Store, rol IAM dedicado y alertas de costo con AWS Budgets."
-        ]
-      },
-      {
-        title: "Sistema de gestión de gimnasio",
-        subtitle: "Open source · acceso biométrico",
-        dates: "Feb. – Jun. 2025",
-        status: "Concluido",
-        bullets: [
-          "Sistema de escritorio para membresías, cobranza y control de accesos, desarrollado junto con un gimnasio en un entorno real.",
-          "Arquitectura de 3 capas, identificación biométrica 1:N (DigitalPersona U.are.U 4500) con caché de plantillas en memoria y cobranza atómica con bloqueo de fila (UPDLOCK, ROWLOCK)."
         ]
       }
     ],

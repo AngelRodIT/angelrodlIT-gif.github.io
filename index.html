@@ -232,6 +232,28 @@
     .repo a { color: var(--text); text-decoration: none; }
     .repo a:hover { color: var(--primary); }
 
+    /* link to the IQTP process diagram */
+    .flow-link {
+      display: flex; gap: 1.25rem; align-items: center; margin-top: 1.25rem; padding: 1rem 1.25rem;
+      border-radius: 14px; background: var(--bg); border: 1px solid var(--line); color: var(--text); text-decoration: none;
+      transition: border-color 0.2s ease, transform 0.35s var(--spring);
+    }
+    .flow-link:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .flow-art { flex: none; width: 3.6rem; height: 4.5rem; }
+    .fa-task { fill: color-mix(in srgb, var(--primary) 14%, transparent); stroke: var(--primary); stroke-width: 2; }
+    .fa-gw { fill: color-mix(in srgb, #e0b84a 22%, transparent); stroke: #c99a06; stroke-width: 2; }
+    .fa-start { fill: none; stroke: var(--success); stroke-width: 2.5; }
+    .fa-end { fill: none; stroke: var(--secondary); stroke-width: 3.5; }
+    .fa-edge { fill: none; stroke: var(--faint); stroke-width: 2; }
+    .flow-copy { display: grid; gap: 0.2rem; min-width: 0; }
+    .flow-copy b { font-size: 1.08rem; }
+    .flow-copy > span:not(.flow-cta) { color: var(--muted); font-size: 0.98rem; line-height: 1.45; }
+    .flow-cta { display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.2rem; color: var(--primary); font-weight: 700; font-size: 1rem; }
+    .flow-cta svg { width: 1.05rem; height: 1.05rem; transition: transform 0.35s var(--spring); }
+    .flow-link:hover .flow-cta svg { transform: translateX(4px); }
+    @media (max-width: 520px) { .flow-art { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .flow-link, .flow-cta svg { transition: none; } .flow-link:hover { transform: none; } }
+
     /* collapsible projects */
     details.project { background: var(--surface); border-radius: 18px; border: 1px solid transparent; transition: border-color 0.2s ease; }
     details.project + details.project { margin-top: 1.25rem; }
@@ -404,6 +426,14 @@
         var arrow = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
         var down = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>';
 
+        // Small flowchart glyph for the link to the IQTP process diagram.
+        var flowArt = '<svg class="flow-art" viewBox="0 0 96 120" aria-hidden="true">' +
+          '<circle class="fa-start" cx="48" cy="10" r="6"/><path class="fa-edge" d="M48 16v8M48 42v8M48 74v8M48 100v6M64 62h14v38H58"/>' +
+          '<rect class="fa-task" x="24" y="24" width="48" height="18" rx="5"/>' +
+          '<path class="fa-gw" d="M48 50l12 12-12 12-12-12z"/>' +
+          '<rect class="fa-task" x="24" y="82" width="48" height="18" rx="5"/>' +
+          '<circle class="fa-end" cx="48" cy="111" r="5"/></svg>';
+
         // Decorative network graph for the hero: a nod to the network-engineering background.
         var nodes = [[6, 30], [16, 62], [27, 22], [38, 78], [52, 40], [63, 12], [71, 66], [82, 30], [92, 74], [97, 18]];
         var links = [[0, 1], [0, 2], [1, 3], [2, 4], [3, 4], [4, 5], [4, 6], [5, 7], [6, 8], [7, 8], [7, 9], [2, 5]];
@@ -506,6 +536,8 @@
                   '<p class="meta">' + esc(e.project) + "</p>" +
                   '<p class="org">' + esc(e.org) + (e.note ? " · " + esc(e.note) : "") + "</p>" +
                   '<ul class="bullets">' + e.bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>" +
+                  (data.diagram && e.diagram ? '<a class="flow-link" href="' + A(data.diagram) + '">' + flowArt +
+                    '<span class="flow-copy"><b>' + esc(e.diagram.title) + "</b><span>" + esc(e.diagram.text) + '</span><span class="flow-cta">' + esc(e.diagram.cta) + " " + arrow + "</span></span></a>" : "") +
                   c.tags(data.stack, "pills") + "</article>";
               }).join("") +
             "</div></section>" +
