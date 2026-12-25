@@ -1,18 +1,15 @@
 # Angel Gabriel Rodríguez López
 
-Personal portfolio for a junior remote role in software, cloud (AWS), or data. The site is static HTML, CSS, and JavaScript. GitHub Pages serves it from the `main` branch, folder `/` (root).
+Personal portfolio for a junior remote role in software, cloud (AWS), or data. The site is static HTML, CSS, and JavaScript. A Cloudflare Worker serves it from the root of the `main` branch.
 
 Live site: <https://angelrodit.com/>
 
-## Pages source
+## Deployment
 
-In the repository: **Settings → Pages → Build and deployment**.
+Every push to `main` is deployed by Cloudflare Workers Builds to the `angelrodit` Worker. There is no build step. GitHub Pages is turned off.
 
-- Source: **Deploy from a branch**
-- Branch: **main**
-- Folder: **/ (root)**
-
-Leave it on “Deploy from a branch”. This repo does not use a GitHub Actions build. A file named `.nojekyll` is in the root so GitHub Pages will not run the site through Jekyll.
+- `wrangler.jsonc`: Worker configuration. `name` must match the Worker's name in the Cloudflare dashboard. Unknown paths get `404.html`.
+- `.assetsignore`: repository files that are not published.
 
 ## Edit the site
 
@@ -53,14 +50,7 @@ Then open <http://127.0.0.1:8765/>.
 
 ## Custom domain
 
-The site is served at <https://angelrodit.com/>. The `CNAME` file in the repository root holds the domain; do not remove it. HTTPS is enforced in **Settings → Pages**.
-
-DNS is managed in Cloudflare, with the records set to **DNS only**:
-
-| Type | Name | Value |
-| --- | --- | --- |
-| A | `@` | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
-| CNAME | `www` | `angelrodit.github.io` (replaces the old `angelrodlit-gif.github.io`) |
+`angelrodit.com` and `www.angelrodit.com` are custom domains of the Worker (Cloudflare dashboard: **Workers & Pages → angelrodit → Domains**). Cloudflare creates their DNS records and certificates.
 
 ## Fonts
 
