@@ -2,7 +2,7 @@
 
 Optimized WebP copies of the real UI captures in the public repository:
 
-https://github.com/angelrodlIT-gif/gym-management-system-biometric
+https://github.com/AngelRodIT/gym-management-system-biometric
 
 Source folder: `Docs/Images/`. That repository has screenshots and no GIFs.
 
@@ -17,10 +17,10 @@ Source folder: `Docs/Images/`. That repository has screenshots and no GIFs.
 | `07-register-payment.webp` | `CapRegPago.png` | Register a payment |
 | `08-visits.webp` | `CapVisitas.png` | Visits |
 
-To replace a shot, export a new image with the same filename and update the `width` and `height` attributes on the matching `<img>` in `index.html` (search for `DEMO MEDIA: gym`).
+`before-cash.webp` and `before-members.webp` are photos of the gym's paper notebook (March 2025), cropped and with the members' names covered. Do not add the originals here: this repository is public.
 
-To add a GIF or another image, drop the file in this folder and add another `<li>` in that gallery.
+`after-*.webp` and `new-*.webp` show the current app. They come from the `ficha-miembros-capturas` artifact (`vistas/` folder) of the app repository's Windows CI, run 51724302612 on `main` at `0bbcaa1`, and contain made-up data. To refresh them, download that artifact from a newer run and export at 1280 px wide.
 
-## Interactive demo
+To replace a shot, export a new image with the same filename and update its `w` and `h` in `assets/js/content.js` (`gymBefore`, `gymPairs`, `gymNew`).
 
-The portfolio no longer leads with these screenshots. The Gym project now embeds the browser simulation in `demo/gym/`, and these screenshots sit in a collapsed “Screenshots of the real app” section below it as evidence of the real WPF app.
+These images, and the interactive demo in `demo/gym/`, are shown in the gym case page, `work/gym/`. `03`, `04`, `05`, and `08` are not used at the moment.

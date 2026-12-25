@@ -1,6 +1,6 @@
 /*
   Interactive browser simulation of the gym management system:
-  https://github.com/angelrodlIT-gif/gym-management-system-biometric
+  https://github.com/AngelRodIT/gym-management-system-biometric
 
   The real app is a Windows desktop app (WPF / WinForms on .NET Framework 4.8,
   SQL Server, DigitalPersona U.are.U 4500). This file reproduces its screens and
@@ -16,7 +16,7 @@
 
   var params = new URLSearchParams(location.search);
   var lang = params.get("lang") === "es" ? "es" : "en";
-  var REPO = "https://github.com/angelrodlIT-gif/gym-management-system-biometric";
+  var REPO = "https://github.com/AngelRodIT/gym-management-system-biometric";
   var embed = params.has("embed");
   document.documentElement.lang = lang;
   if (embed) document.documentElement.classList.add("embed");

@@ -1,8 +1,8 @@
 /*
-  Runtime for the portfolio page: language (EN/ES), theme, mobile nav,
+  Runtime for the portfolio page and work/gym/: language (EN/ES), theme, mobile nav,
   lazy project media, demo iframe auto-height, and the screenshot lightbox.
 
-  index.html sets, before loading this file:
+  Each page sets, before loading this file:
     window.VIEW = { index: 0, root: "", render: function (ctx) { ... } };
   `render` receives { t, s, lang, asset, esc, tags, lazy, newTab } and writes into the page.
 */

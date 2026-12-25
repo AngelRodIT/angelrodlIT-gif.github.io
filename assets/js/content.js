@@ -1,6 +1,6 @@
 /*
   Single source of truth for the site copy, in English (en) and Spanish (es).
-  index.html renders from this file.
+  index.html and work/gym/ render from this file.
   Language-neutral data (links, stacks, images) lives in `shared`.
 */
 window.SITE = {
@@ -8,8 +8,8 @@ window.SITE = {
     name: "Angel Gabriel Rodríguez López",
     shortName: "Angel Rodríguez",
     email: "angel.rodl.it@gmail.com",
-    github: "https://github.com/angelrodlIT-gif",
-    githubLabel: "github.com/angelrodlIT-gif",
+    github: "https://github.com/AngelRodIT",
+    githubLabel: "github.com/AngelRodIT",
     linkedin: "https://www.linkedin.com/in/angel-gabriel-rodríguez-lópez-b796bb423",
     linkedinLabel: "LinkedIn",
     resume: {
@@ -33,16 +33,15 @@ window.SITE = {
     projects: [
       {
         id: "gym",
-        tone: "done",
-        repo: "https://github.com/angelrodlIT-gif/gym-management-system-biometric",
-        stack: ["C#", ".NET Framework 4.8", "WPF", "SQL Server", "DigitalPersona SDK"],
-        gallery: true,
-        demo: "demo/gym/"
+        tone: "ok",
+        repo: "https://github.com/AngelRodIT/gym-management-system-biometric",
+        stack: ["C#", ".NET Framework 4.8", "WPF", "SQL Server", "DigitalPersona SDK", "GitHub Actions"],
+        page: "work/gym/"
       },
       {
         id: "techcards",
         tone: "ok",
-        repo: "https://github.com/angelrodlIT-gif/techcards-srs",
+        repo: "https://github.com/AngelRodIT/techcards-srs",
         stack: ["Python", "FastAPI", "SQLAlchemy 2", "Alembic", "PostgreSQL", "Docker", "GitHub Actions", "pytest"]
       },
       {
@@ -51,15 +50,23 @@ window.SITE = {
         stack: ["EC2", "EBS", "VPC", "S3", "Systems Manager", "IAM", "Budgets", "Docker Compose", "Nginx", "Cloudflare"]
       }
     ],
-    gallery: [
-      { src: "assets/projects/gym/01-dashboard.webp", w: 1067, h: 712 },
-      { src: "assets/projects/gym/02-members.webp", w: 1068, h: 709 },
-      { src: "assets/projects/gym/03-register-member.webp", w: 1009, h: 457 },
-      { src: "assets/projects/gym/04-fingerprint-enrollment.webp", w: 1011, h: 449 },
-      { src: "assets/projects/gym/05-memberships.webp", w: 1069, h: 708 },
-      { src: "assets/projects/gym/06-payments.webp", w: 1071, h: 709 },
-      { src: "assets/projects/gym/07-register-payment.webp", w: 333, h: 392 },
-      { src: "assets/projects/gym/08-visits.webp", w: 1069, h: 711 }
+    // Used by work/gym/. The two notebook photos have the members' names covered.
+    gymDemo: "demo/gym/",
+    gymBefore: [
+      { src: "assets/projects/gym/before-cash.webp", w: 995, h: 1292 },
+      { src: "assets/projects/gym/before-members.webp", w: 925, h: 1010 }
+    ],
+    // Base version (July 2026) next to today's app. The "after" shots come from the app repo's CI run.
+    gymPairs: [
+      [{ src: "assets/projects/gym/01-dashboard.webp", w: 1067, h: 712 }, { src: "assets/projects/gym/after-dashboard.webp", w: 1280, h: 883 }],
+      [{ src: "assets/projects/gym/02-members.webp", w: 1068, h: 709 }, { src: "assets/projects/gym/after-members.webp", w: 1280, h: 883 }],
+      [{ src: "assets/projects/gym/06-payments.webp", w: 1071, h: 709 }, { src: "assets/projects/gym/after-payments.webp", w: 1280, h: 883 }],
+      [{ src: "assets/projects/gym/07-register-payment.webp", w: 333, h: 392 }, { src: "assets/projects/gym/after-checkout.webp", w: 1280, h: 942 }]
+    ],
+    gymNew: [
+      { src: "assets/projects/gym/new-access.webp", w: 1280, h: 923 },
+      { src: "assets/projects/gym/new-audit.webp", w: 1280, h: 799 },
+      { src: "assets/projects/gym/new-settings.webp", w: 1280, h: 883 }
     ],
     skills: [
       ["Python", "FastAPI", "SQLAlchemy 2", "Alembic", "PostgreSQL", "SQL", "pytest", "Git / GitHub", "C# / .NET", "SQL Server"],
@@ -92,14 +99,11 @@ window.SITE = {
       stack: "Stack",
       repo: "View the repository",
       noRepo: "No public repository.",
-      screenshots: "Screenshots",
       demoTitle: "Try it: interactive demo",
-      demoNote: "A browser simulation built from the repository: same screens and the same rules (renewals that keep remaining days, the payment transaction, 1:N fingerprint matching) with sample data. The real app is a Windows desktop app and needs SQL Server and a DigitalPersona reader.",
+      demoNote: "A browser simulation of the base version: same screens and the same rules (renewals that keep remaining days, the payment transaction, 1:N fingerprint matching) with sample data. The real app is a Windows desktop app and needs SQL Server and a DigitalPersona reader.",
       demoOpen: "Open the demo full screen",
       demoShort: "Interactive demo",
       expand: "Show details",
-      realShots: "Screenshots of the real app",
-      screenshotsNote: "Screenshots from the public repository, taken while the app ran locally. Names and amounts are sample data.",
       prev: "Previous",
       next: "Next",
       close: "Close",
@@ -196,12 +200,19 @@ window.SITE = {
       {
         title: "Gym management system",
         subtitle: "Open source · biometric access",
-        dates: "Feb – Jun 2025",
-        status: "Completed",
+        dates: "Feb 2025 – present",
+        status: "In progress",
         bullets: [
-          "Desktop system for memberships, billing, and access control, built together with a gym in a real-world setting.",
-          "3-layer architecture, 1:N biometric identification (DigitalPersona U.are.U 4500) with an in-memory template cache, and atomic billing with row locking (UPDLOCK, ROWLOCK)."
-        ]
+          "Desktop system for memberships, billing, and access control, built with a gym to replace the paper notebook it ran on.",
+          "1:N biometric identification (DigitalPersona U.are.U 4500) with an in-memory template cache, and atomic billing with row locking (UPDLOCK, ROWLOCK).",
+          "Now being prepared for its front-desk pilot: operator accounts with an audit trail, payment retries that never charge twice, and verified backups.",
+          "I wrote the base by hand and now optimize it with a multi-agent workflow: one agent implements, another reviews the diff, and Windows CI checks every PR. I set the scope and approve the changes."
+        ],
+        page: {
+          title: "From the notebook to the app",
+          text: "How the gym kept its records before, an interactive demo, and the app before and after AI.",
+          cta: "See the case and try the demo"
+        }
       },
       {
         title: "TechCards SRS",
@@ -225,16 +236,52 @@ window.SITE = {
         ]
       }
     ],
-    galleryCaptions: [
-      ["Dashboard", "Gym app home screen with a sidebar, recent payments, and income charts."],
-      ["Members", "Members screen with a searchable table of status, plan, and dates."],
-      ["Register a member", "Register member form for personal details, before fingerprint capture."],
-      ["Fingerprint enrollment", "Fingerprint enrollment step on a DigitalPersona reader, showing sample 3 of 4."],
-      ["Membership plans", "Membership plans table with duration and price, and a form to add a plan."],
-      ["Payments", "Payments screen with totals by membership type and a date filter."],
-      ["Register a payment", "Payment registration dialog with membership, price, and payment date."],
-      ["Visits", "Visit registration screen with a short list of recorded visits."]
-    ],
+    gymCase: {
+      metaTitle: "Gym system: from a notebook to an app",
+      metaDescription: "How a gym went from a paper notebook to a desktop system with biometric access: the notebook, an interactive demo, and the app before and after AI.",
+      back: "← Back to the portfolio",
+      label: "Gym · Case study",
+      title: "From a paper notebook to the front desk",
+      intro: "The gym ran on a notebook. I built a Windows desktop app with it for memberships, billing, and fingerprint access, and I'm now preparing it for its front-desk pilot.",
+      beforeTitle: "Before: the notebook",
+      beforeText: "Payments, visits, debts, and the cash count shared one page. Monthly members were on a separate list, by date, ticked off by hand.",
+      before: [
+        ["Payments and cash count", "Handwritten notebook page with daily payments, a partial payment, and cash totals. Names are covered."],
+        ["Monthly members", "Handwritten list of members grouped by date in March, some marked with a star. Names are covered."]
+      ],
+      beforeNote: "Real photos from March 2025. Names are covered to protect the gym's members.",
+      demoTitle: "Try it: demo of the base version",
+      nowTitle: "What I'm working on",
+      now: [
+        ["Billing", "Retries that never charge twice, internal receipts, and validated amounts."],
+        ["Access", "Identification, access decision, and attendance as separate steps, plus operator accounts with permissions and an audit trail."],
+        ["Operations", "Backups verified before old ones are deleted, and an installer whose rollback is rehearsed in CI."]
+      ],
+      next: "In progress: charging several periods at once and warning when a database migration is missing. A collaborator contributes to the touch interface.",
+      flowTitle: "Annex: before and after AI",
+      flowText: "I wrote the base by hand. I now improve it with my multi-agent workflow, one small change at a time.",
+      flow: [
+        ["Scope", "I define the issue and its acceptance criteria."],
+        ["Implement", "One agent works on its own branch."],
+        ["Review", "Another agent, read-only, checks the exact diff."],
+        ["Verify", "CI builds and tests on Windows, and I approve the merge."]
+      ],
+      beforeAi: "Before AI",
+      afterAi: "After AI",
+      pairs: [
+        ["Home", "Comparisons with earlier periods and memberships about to expire, ready to charge.", "Base version home screen with totals, recent payments, and two charts.", "Current home screen with income compared with earlier periods and a list of memberships about to expire."],
+        ["Members", "Status filters and a side panel with the plan, remaining days, and fingerprint.", "Base version members table with status, plan, and dates.", "Current members screen with status filters and a side panel for one member."],
+        ["Payments", "A breakdown by plan: expected against charged.", "Base version payments screen with totals by membership and a date filter.", "Current payments screen with totals for the period and a breakdown by plan."],
+        ["Charging a member", "Touch screen with payment method, change due, and the new end date.", "Base version payment dialog with membership, price, and date.", "Current touch checkout with plans, payment method, and a numeric keypad."]
+      ],
+      newTitle: "Also new or rebuilt",
+      newShots: [
+        ["Access control", "Access screen showing a member admitted, the reason, and the next step."],
+        ["Audit trail", "Audit screen listing who did each operation, when, and its result."],
+        ["Settings: cleanup and export", "Settings screen with expired-member cleanup, quarterly CSV export, and audit."]
+      ],
+      pairsNote: "Before: version from July 2026. After: the app as built by CI in December 2026, with made-up data; the test machine has no fingerprint reader."
+    },
     skills: ["Backend", "Cloud & DevOps", "Networking & systems"],
     education: {
       degree: "Network Engineering",
@@ -277,14 +324,11 @@ window.SITE = {
       stack: "Stack",
       repo: "Ver el repositorio",
       noRepo: "Sin repositorio público.",
-      screenshots: "Capturas",
       demoTitle: "Pruébalo: demo interactiva",
-      demoNote: "Simulación web construida a partir del repositorio: las mismas pantallas y las mismas reglas (renovaciones que conservan los días restantes, la transacción de cobro, identificación de huella 1:N) con datos de ejemplo. La app real es de escritorio para Windows y requiere SQL Server y un lector DigitalPersona.",
+      demoNote: "Simulación web de la versión base: las mismas pantallas y las mismas reglas (renovaciones que conservan los días restantes, la transacción de cobro, identificación de huella 1:N) con datos de ejemplo. La app real es de escritorio para Windows y requiere SQL Server y un lector DigitalPersona.",
       demoOpen: "Abrir la demo en pantalla completa",
       demoShort: "Demo interactiva",
       expand: "Ver detalles",
-      realShots: "Capturas de la app real",
-      screenshotsNote: "Capturas del repositorio público, tomadas con la app en ejecución local. Los nombres y montos son datos de ejemplo.",
       prev: "Anterior",
       next: "Siguiente",
       close: "Cerrar",
@@ -381,12 +425,19 @@ window.SITE = {
       {
         title: "Sistema de gestión de gimnasio",
         subtitle: "Open source · acceso biométrico",
-        dates: "Feb. – Jun. 2025",
-        status: "Concluido",
+        dates: "Feb. 2025 – actualidad",
+        status: "En desarrollo",
         bullets: [
-          "Sistema de escritorio para membresías, cobranza y control de accesos, desarrollado junto con un gimnasio en un entorno real.",
-          "Arquitectura de 3 capas, identificación biométrica 1:N (DigitalPersona U.are.U 4500) con caché de plantillas en memoria y cobranza atómica con bloqueo de fila (UPDLOCK, ROWLOCK)."
-        ]
+          "Sistema de escritorio para membresías, cobranza y control de accesos, desarrollado junto con un gimnasio para reemplazar la libreta con la que se administraba.",
+          "Identificación biométrica 1:N (DigitalPersona U.are.U 4500) con caché de plantillas en memoria y cobranza atómica con bloqueo de fila (UPDLOCK, ROWLOCK).",
+          "Hoy lo preparo para su piloto en recepción: cuentas de operador con auditoría, reintentos de cobro que no duplican el cargo y respaldos verificados.",
+          "Escribí la base a mano y ahora la optimizo con un flujo multiagente: un agente implementa, otro revisa el diff y la CI en Windows comprueba cada PR. Yo defino el alcance y apruebo los cambios."
+        ],
+        page: {
+          title: "De la libreta a la app",
+          text: "Cómo llevaba sus registros el gimnasio, una demo interactiva y la app antes y después de la IA.",
+          cta: "Ver el caso y probar la demo"
+        }
       },
       {
         title: "TechCards SRS",
@@ -410,16 +461,52 @@ window.SITE = {
         ]
       }
     ],
-    galleryCaptions: [
-      ["Inicio", "Pantalla de inicio de la app con barra lateral, pagos recientes y gráficas de ingresos."],
-      ["Miembros", "Pantalla de miembros con tabla de estado, plan y fechas, con búsqueda."],
-      ["Registrar miembro", "Formulario de registro de datos personales, antes de capturar la huella."],
-      ["Registro de huella", "Paso de registro de huella en un lector DigitalPersona, muestra 3 de 4."],
-      ["Membresías", "Tabla de planes de membresía con duración y precio, y formulario para agregar un plan."],
-      ["Pagos", "Pantalla de pagos con totales por tipo de membresía y filtro por fecha."],
-      ["Registrar pago", "Diálogo de registro de pago con membresía, precio y fecha."],
-      ["Visitas", "Pantalla de registro de visitas con una lista breve de visitas."]
-    ],
+    gymCase: {
+      metaTitle: "Sistema de gimnasio: de la libreta a la app",
+      metaDescription: "Cómo pasó un gimnasio de la libreta a un sistema de escritorio con acceso biométrico: la libreta, una demo interactiva y la app antes y después de la IA.",
+      back: "← Volver al portafolio",
+      label: "Gimnasio · Caso",
+      title: "De la libreta a la recepción",
+      intro: "El gimnasio se administraba con una libreta. Junto con ellos desarrollé una app de escritorio para Windows con membresías, cobranza y acceso por huella, y ahora la preparo para su piloto en recepción.",
+      beforeTitle: "Antes: la libreta",
+      beforeText: "Cobros, visitas, adeudos y corte de caja compartían la misma hoja. Las mensualidades iban en otra lista, por fecha y marcadas a mano.",
+      before: [
+        ["Cobros y corte de caja", "Hoja de libreta escrita a mano con cobros por día, un pago parcial y totales de caja. Los nombres están tapados."],
+        ["Mensualidades", "Lista escrita a mano de socios agrupados por fecha de marzo, algunos marcados con estrella. Los nombres están tapados."]
+      ],
+      beforeNote: "Fotos reales de marzo de 2025. Los nombres están tapados para proteger a los socios.",
+      demoTitle: "Pruébalo: demo de la versión base",
+      nowTitle: "En qué trabajo ahora",
+      now: [
+        ["Cobranza", "Reintentos que no duplican el cargo, comprobantes internos e importes validados."],
+        ["Acceso", "Identificación, decisión de acceso y asistencia como pasos separados, y cuentas de operador con permisos y auditoría."],
+        ["Operación", "Respaldos verificados antes de borrar los antiguos y un instalador cuya reversión se ensaya en la CI."]
+      ],
+      next: "En curso: cobrar varios periodos a la vez y avisar cuando falta una migración de la base. Un colaborador contribuye a la interfaz táctil.",
+      flowTitle: "Anexo: antes y después de la IA",
+      flowText: "Escribí la base a mano. Ahora la mejoro con mi flujo multiagente, con cambios pequeños.",
+      flow: [
+        ["Alcance", "Defino el issue y sus criterios de aceptación."],
+        ["Implementación", "Un agente trabaja en su propia rama."],
+        ["Revisión", "Otro agente, en solo lectura, revisa el diff exacto."],
+        ["Verificación", "La CI compila y prueba en Windows, y yo apruebo el merge."]
+      ],
+      beforeAi: "Antes de la IA",
+      afterAi: "Después de la IA",
+      pairs: [
+        ["Inicio", "Comparación con periodos anteriores y membresías por vencer, listas para cobrar.", "Inicio de la versión base con totales, pagos recientes y dos gráficas.", "Inicio actual con ingresos comparados con periodos anteriores y lista de membresías por vencer."],
+        ["Miembros", "Filtros por estado y ficha lateral con plan, días restantes y huella.", "Tabla de miembros de la versión base con estado, plan y fechas.", "Pantalla actual de miembros con filtros por estado y ficha lateral de un socio."],
+        ["Pagos", "Desglose por plan: lo esperado frente a lo cobrado.", "Pagos de la versión base con totales por membresía y filtro por fecha.", "Pagos actual con totales del periodo y desglose por plan."],
+        ["Cobro", "Pantalla táctil con método de pago, cambio y nueva vigencia.", "Diálogo de cobro de la versión base con membresía, precio y fecha.", "Cobro táctil actual con planes, método de pago y teclado numérico."]
+      ],
+      newTitle: "También nuevas o rehechas",
+      newShots: [
+        ["Control de acceso", "Pantalla de acceso con un socio admitido, el motivo y el siguiente paso."],
+        ["Auditoría", "Pantalla de auditoría con quién hizo cada operación, cuándo y su resultado."],
+        ["Configuración: limpieza y exportación", "Pantalla de configuración con limpieza de socios vencidos, exportación trimestral en CSV y auditoría."]
+      ],
+      pairsNote: "Antes: versión de julio de 2026. Después: la app que compila la CI en diciembre de 2026, con datos ficticios; el equipo de pruebas no tiene lector de huella."
+    },
     skills: ["Backend", "Cloud y DevOps", "Redes y sistemas"],
     education: {
       degree: "Ingeniería en Redes",
