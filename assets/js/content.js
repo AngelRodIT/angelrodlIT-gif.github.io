@@ -139,7 +139,7 @@ window.SITE = {
         { when: "2022", title: "It started with networks", text: "I began Network Engineering at UAQROO and learned how data really moves: routing, switching, TCP/IP, segmentation. That path ended with my CCNA, and with a habit of asking where software actually runs." },
         { when: "Feb – Jun 2025", title: "My first real system", text: "I built a desktop app together with a gym: memberships, billing, and fingerprint access control. It taught me that real users bring real edge cases, like renewals that must keep the days already paid.", link: "gym" },
         { when: "Jan – Sep 2026", title: "Infrastructure in the field", text: "As an IT infrastructure intern at SEDARPE, I coordinated a team of 4 to diagnose the network, reorganized it with segmentation, and deployed Windows Server, Active Directory, and pfSense." },
-        { when: "Sep – Nov 2026", title: "Software in production", text: "The director of IQTP asked me to replace an online Excel tracker. I designed and shipped a FastAPI + PostgreSQL system that 9 attorneys and the director use today to manage 1,300–1,500 case files a year.", link: "iqtp" },
+        { when: "Sep – Dec 2026", title: "Software in production", text: "The director of IQTP asked me to replace an online Excel tracker. I designed and shipped a FastAPI + PostgreSQL system that 9 attorneys and the director use today to manage 1,300–1,500 case files a year.", link: "iqtp" },
         { when: "Oct 2026", title: "Cloud, locked down", text: "I deployed a demo platform on AWS with no SSH at all: only Cloudflare on ports 80 and 443, Session Manager for admin, secrets in Parameter Store, and budget alerts.", link: "aws-notary" },
         { when: "Now", title: "Leveling up, in the open", text: "I'm building TechCards SRS, a spaced-repetition API with 173 tests in CI, using an AI-agent workflow where I set the acceptance criteria and review every change. Next: a remote role in software, cloud, or infrastructure.", link: "techcards" }
       ],
@@ -169,7 +169,7 @@ window.SITE = {
         project: "Appeals case-tracking system for attorneys",
         org: "Instituto Quintanarroense de Transparencia para el Pueblo (IQTP)",
         note: "Commissioned by the institute's director",
-        dates: "Sep – Nov 2026",
+        dates: "Sep – Dec 2026",
         status: "In production",
         diagram: {
           title: "Process map, before the code",
@@ -364,7 +364,7 @@ window.SITE = {
         { when: "2022", title: "Todo empezó con las redes", text: "Entré a Ingeniería en Redes en la UAQROO y aprendí cómo se mueven de verdad los datos: enrutamiento, conmutación, TCP/IP, segmentación. Ese camino terminó con mi CCNA y con la costumbre de preguntarme dónde corre realmente el software." },
         { when: "Feb. – Jun. 2025", title: "Mi primer sistema real", text: "Construí una app de escritorio junto con un gimnasio: membresías, cobranza y control de acceso con huella. Aprendí que los usuarios reales traen casos reales, como renovaciones que deben conservar los días ya pagados.", link: "gym" },
         { when: "Ene. – Sep. 2026", title: "Infraestructura en campo", text: "Como pasante de infraestructura de TI en SEDARPE, coordiné a un equipo de 4 personas para diagnosticar la red, la reorganicé con segmentación e implementé Windows Server, Active Directory y pfSense." },
-        { when: "Sep. – Nov. 2026", title: "Software en producción", text: "El director del IQTP me encargó reemplazar un control en Excel en línea. Diseñé y entregué un sistema con FastAPI y PostgreSQL que hoy usan 9 abogados y el director para gestionar entre 1,300 y 1,500 expedientes al año.", link: "iqtp" },
+        { when: "Sep. – Dic. 2026", title: "Software en producción", text: "El director del IQTP me encargó reemplazar un control en Excel en línea. Diseñé y entregué un sistema con FastAPI y PostgreSQL que hoy usan 9 abogados y el director para gestionar entre 1,300 y 1,500 expedientes al año.", link: "iqtp" },
         { when: "Oct. 2026", title: "La nube, bien cerrada", text: "Desplegué una plataforma de demostración en AWS sin SSH: solo Cloudflare en los puertos 80 y 443, Session Manager para administrar, secretos en Parameter Store y alertas de presupuesto.", link: "aws-notary" },
         { when: "Hoy", title: "Seguir creciendo, en público", text: "Estoy construyendo TechCards SRS, una API de repaso espaciado con 173 pruebas en CI, con un flujo de agentes de IA donde yo defino los criterios de aceptación y reviso cada cambio. Lo siguiente: un puesto remoto en software, cloud o infraestructura.", link: "techcards" }
       ],
@@ -394,7 +394,7 @@ window.SITE = {
         project: "Sistema de seguimiento de recursos de revisión para abogados",
         org: "Instituto Quintanarroense de Transparencia para el Pueblo (IQTP)",
         note: "Proyecto por encargo del director del instituto",
-        dates: "Sep. – Nov. 2026",
+        dates: "Sep. – Dic. 2026",
         status: "En producción",
         diagram: {
           title: "Mapa del proceso, antes del código",
