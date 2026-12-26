@@ -22,6 +22,7 @@ The site is a single page (`index.html`) in English with a Spanish toggle (EN/ES
 | Shared styles (language button, lightbox) | `assets/css/common.css` |
 | Résumé download (EN) | `assets/Angel-Rodriguez-Resume.pdf` |
 | CV download (ES) | `assets/Angel-Rodriguez-CV-ES.pdf` |
+| Source of both résumés | `cv/cv-es.html`, `cv/cv-en.html`; run `cv/build.sh` to rebuild the PDFs. Keep them in step with `content.js` |
 | Social share image / touch icon | `assets/og.png`, `assets/icons/apple-touch.png` |
 | Gym screenshots | `assets/projects/gym/` |
 | Gym case page (notebook, demo, before/after AI) | `work/gym/index.html`; copy in `gymCase` in `content.js` |

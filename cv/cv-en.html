@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Angel Gabriel Rodríguez López — Resume</title>
+<link rel="stylesheet" href="cv.css"></head><body>
+<h1>Angel Gabriel Rodríguez López</h1>
+<div class="sub">Junior Backend Developer | Python, FastAPI, PostgreSQL | Linux, Docker, AWS | CCNA</div>
+<div class="meta">Chetumal, Quintana Roo, Mexico · Open to remote work<br>
+<a href="mailto:angel.rodl.it@gmail.com">angel.rodl.it@gmail.com</a> | <a href="https://angelrodit.com/">angelrodit.com</a> | <a href="https://github.com/AngelRodIT">github.com/AngelRodIT</a> | <a href="https://www.linkedin.com/in/angel-gabriel-rodr%C3%ADguez-l%C3%B3pez-b796bb423">LinkedIn</a></div>
+
+<h2>Professional summary</h2>
+<p>Network Engineering graduate (degree in process) with a CCNA, focused on backend development with Python, FastAPI, and PostgreSQL. Built and deployed a case-tracking system that attorneys at a public institution use today, on Linux with Docker and HTTPS, and comfortable with the infrastructure software runs on: networks, firewalls, and AWS. English: B2.</p>
+
+<h2>Technical skills</h2>
+<p><b>Backend:</b> Python; FastAPI; SQLAlchemy 2; Alembic; PostgreSQL (modeling and migrations); SQL; pytest; Git; C#/.NET; SQL Server</p>
+<p><b>Cloud &amp; DevOps:</b> AWS (EC2, EBS, VPC, S3, Systems Manager, IAM, Budgets); Docker and Docker Compose; GitHub Actions; Linux; Nginx; Cloudflare</p>
+<p><b>Networking &amp; systems:</b> Cisco routing and switching; TCP/IP; network segmentation; pfSense; Windows Server and Active Directory</p>
+
+<h2>Experience</h2>
+<div class="row"><b>Backend Developer — Appeals case-tracking system for attorneys</b><span class="date">Sep – Nov 2026</span></div>
+<div class="small">Instituto Quintanarroense de Transparencia para el Pueblo (IQTP) · Commissioned by the institute's director</div>
+<div class="small"><b>Stack:</b> Python, FastAPI, PostgreSQL, Vue 3, Docker, Linux, HTTPS.</div>
+<ul>
+<li>Replaced an online Excel tracker with a system that manages 1,300–1,500 case files a year: it records cases, filings, notifications, and consolidations, with procedural status and a history of every change.</li>
+<li>Designed the backend with role-based permissions, secure sessions, and a PostgreSQL schema of 20+ tables, with versioned migrations (SHA-256 checksums, advisory locks) and tests against a real PostgreSQL instance.</li>
+<li>Deployed it with Docker on the institute's Linux server over HTTPS; delivery accepted by the Head of IT. It is used by 10 people (9 attorneys and the director) and is now maintained by the institute's engineering team.</li>
+</ul>
+<div class="row"><b>IT Infrastructure Intern (professional residency and social service) — SEDARPE, IT Department</b><span class="date">Jan – Sep 2026</span></div>
+<ul>
+<li>Coordinated a team of 4 in assessing the existing network to find faults and improvement opportunities; reorganized the topology with segmentation.</li>
+<li>Deployed Windows Server with Active Directory and pfSense as the firewall; configured access points with separate SSIDs and switches with trunk links.</li>
+<li>Documented the resulting infrastructure and provided technical support to users.</li>
+</ul>
+
+<h2>Projects</h2>
+<div class="row"><b>TechCards SRS</b><span class="date">Nov 2026 – Present</span></div>
+<div class="small"><b>Stack:</b> Python, FastAPI, SQLAlchemy 2, Alembic, PostgreSQL, Docker, GitHub Actions. <b>Repo:</b> <a href="https://github.com/AngelRodIT/techcards-srs">github.com/AngelRodIT/techcards-srs</a></div>
+<ul>
+<li>Designed a spaced-repetition (SM-2) REST API for practicing technical English for interviews: users fetch a deck's due cards, submit a grade, and the algorithm schedules the next review (54 endpoints, 7 tables, 9 migrations).</li>
+<li>173 pytest tests in CI on SQLite and PostgreSQL, with migration verification (alembic check) and a Docker image build.</li>
+<li>AI-agent-assisted development with a workflow I designed: scoped tasks, a local gate (ruff, pytest, alembic), independent review of the exact diff, and CI on every PR; I defined the acceptance criteria and approved every change.</li>
+</ul>
+<div class="row"><b>Gym management system (open source)</b><span class="date">Feb 2025 – Present</span></div>
+<div class="small"><b>Stack:</b> C#, .NET Framework 4.8, WPF, SQL Server, DigitalPersona SDK, GitHub Actions. <b>Case, demo, and repo:</b> <a href="https://angelrodit.com/work/gym/">angelrodit.com/work/gym</a></div>
+<ul>
+<li>Desktop system for memberships, billing, and access control, built with a gym to replace its paper notebook: 1:N biometric identification (DigitalPersona U.are.U 4500) with an in-memory template cache, and atomic billing with row locking.</li>
+<li>Preparing it for its front-desk pilot: operator accounts with an audit trail, payment retries that never charge twice, and verified backups. I wrote the base by hand and optimize it with a multi-agent workflow, with diff review and Windows CI on every PR.</li>
+</ul>
+<div class="row"><b>AWS demo deployment of a web platform for notary offices</b><span class="date">Oct 2026</span></div>
+<div class="small"><b>Stack:</b> EC2, EBS, VPC, S3, Systems Manager, IAM, Budgets, Docker Compose, Nginx, Cloudflare.</div>
+<ul>
+<li>Built the demo infrastructure on an EC2 instance (Amazon Linux 2023, us-east-2) with Docker Compose (app, PostgreSQL, Nginx, and GoTrue), an encrypted EBS volume, and two private S3 buckets.</li>
+<li>Locked down the network surface: Security Groups allow only ports 80 and 443 from Cloudflare IPs (SSL Full strict), no SSH; administration through Session Manager, secrets in Parameter Store, a dedicated IAM role, and cost alerts with AWS Budgets.</li>
+</ul>
+
+<h2>Education &amp; certifications</h2>
+<div class="row"><b>Network Engineering, Universidad Autónoma del Estado de Quintana Roo (UAQROO)</b><span class="date">2022 – 2026 · Degree in process</span></div>
+<p><b>Cisco Certified Network Associate (CCNA)</b> — Active | Cisco ID: CSCO15055190</p>
+<p><b>Oracle Cloud Infrastructure AI Foundations Associate</b> | <b>Languages:</b> Spanish (native); English (B2)</p>
+</body></html>

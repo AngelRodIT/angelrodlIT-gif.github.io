@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Angel Gabriel Rodríguez López — CV</title>
+<link rel="stylesheet" href="cv.css"></head><body>
+<h1>Angel Gabriel Rodríguez López</h1>
+<div class="sub">Desarrollador Backend Junior | Python, FastAPI, PostgreSQL | Linux, Docker, AWS | CCNA</div>
+<div class="meta">Chetumal, Quintana Roo, México · Disponible para trabajo remoto<br>
++52 983 190 0342 | <a href="mailto:angel.rodl.it@gmail.com">angel.rodl.it@gmail.com</a> | <a href="https://angelrodit.com/?lang=es">angelrodit.com</a> | <a href="https://github.com/AngelRodIT">github.com/AngelRodIT</a> | <a href="https://www.linkedin.com/in/angel-gabriel-rodr%C3%ADguez-l%C3%B3pez-b796bb423">LinkedIn</a></div>
+
+<h2>Resumen profesional</h2>
+<p>Egresado de Ingeniería en Redes (título en trámite) con certificación CCNA, enfocado en backend con Python, FastAPI y PostgreSQL. Creé y desplegué un sistema de seguimiento de expedientes que hoy usan los abogados de una institución pública, en Linux con Docker y HTTPS, y trabajo cómodamente con la infraestructura donde corre el software: redes, firewalls y AWS. Inglés B2.</p>
+
+<h2>Habilidades técnicas</h2>
+<p><b>Backend:</b> Python; FastAPI; SQLAlchemy 2; Alembic; PostgreSQL (modelado y migraciones); SQL; pytest; Git; C#/.NET; SQL Server</p>
+<p><b>Cloud y DevOps:</b> AWS (EC2, EBS, VPC, S3, Systems Manager, IAM, Budgets); Docker y Docker Compose; GitHub Actions; Linux; Nginx; Cloudflare</p>
+<p><b>Redes y sistemas:</b> Cisco (enrutamiento y conmutación); TCP/IP; segmentación; pfSense; Windows Server y Active Directory</p>
+
+<h2>Experiencia</h2>
+<div class="row"><b>Desarrollador backend — Sistema de seguimiento de recursos de revisión para abogados</b><span class="date">Sep. – Nov. 2026</span></div>
+<div class="small">Instituto Quintanarroense de Transparencia para el Pueblo (IQTP) · Proyecto por encargo del director del instituto</div>
+<div class="small"><b>Stack:</b> Python, FastAPI, PostgreSQL, Vue 3, Docker, Linux, HTTPS.</div>
+<ul>
+<li>Reemplacé el control en Excel en línea por un sistema que gestiona entre 1,300 y 1,500 expedientes al año: registra expedientes, actuaciones, notificaciones y acumulaciones, con estado procesal e historial de cada cambio.</li>
+<li>Diseñé el backend con permisos por rol, sesiones seguras y un esquema PostgreSQL de más de 20 tablas, con migraciones versionadas (checksums SHA-256, advisory locks) y pruebas contra PostgreSQL real.</li>
+<li>Lo desplegué en Docker sobre el servidor Linux del Instituto con HTTPS; entrega aceptada por el Jefe de TI. Hoy lo usan 10 personas (9 abogados y el director) y queda a cargo del equipo de ingeniería del Instituto.</li>
+</ul>
+<div class="row"><b>Pasante de Infraestructura de TI (Residencia profesional y servicio social) — SEDARPE, Depto. de Informática</b><span class="date">Ene. – Sep. 2026</span></div>
+<ul>
+<li>Coordiné a un equipo de 4 personas en el diagnóstico de la red existente para identificar fallas y oportunidades de mejora; reorganicé la topología con segmentación.</li>
+<li>Implementé Windows Server con Active Directory y pfSense como firewall; configuré puntos de acceso con SSIDs independientes y switches con enlaces troncales.</li>
+<li>Documenté la infraestructura resultante y di soporte técnico a usuarios.</li>
+</ul>
+
+<h2>Proyectos</h2>
+<div class="row"><b>TechCards SRS</b><span class="date">Nov. 2026 – Actualidad</span></div>
+<div class="small"><b>Stack:</b> Python, FastAPI, SQLAlchemy 2, Alembic, PostgreSQL, Docker, GitHub Actions. <b>Repo:</b> <a href="https://github.com/AngelRodIT/techcards-srs">github.com/AngelRodIT/techcards-srs</a></div>
+<ul>
+<li>Diseñé una API REST de repaso espaciado (SM-2) para practicar inglés técnico de entrevistas: el usuario consulta sus tarjetas pendientes, registra su calificación y el algoritmo reprograma el siguiente repaso (54 endpoints, 7 tablas, 9 migraciones).</li>
+<li>173 pruebas pytest en CI sobre SQLite y PostgreSQL, con verificación de migraciones (alembic check) y build de la imagen Docker.</li>
+<li>Desarrollo asistido por agentes de IA con un flujo que diseñé: encargos acotados, gate local (ruff, pytest, alembic), revisión independiente del diff exacto y CI en cada PR; yo definí los criterios de aceptación y aprobé cada cambio.</li>
+</ul>
+<div class="row"><b>Sistema de gestión de gimnasio (open source)</b><span class="date">Feb. 2025 – Actualidad</span></div>
+<div class="small"><b>Stack:</b> C#, .NET Framework 4.8, WPF, SQL Server, SDK DigitalPersona, GitHub Actions. <b>Caso, demo y repo:</b> <a href="https://angelrodit.com/work/gym/?lang=es">angelrodit.com/work/gym</a></div>
+<ul>
+<li>Sistema de escritorio para membresías, cobranza y control de accesos, desarrollado junto con un gimnasio para reemplazar su libreta: identificación biométrica 1:N (DigitalPersona U.are.U 4500) con caché en memoria y cobranza atómica con bloqueo de fila.</li>
+<li>Lo preparo para su piloto en recepción: cuentas de operador con auditoría, reintentos de cobro que no duplican el cargo y respaldos verificados. Escribí la base a mano y la optimizo con un flujo multiagente: revisión del diff y CI en Windows por PR.</li>
+</ul>
+<div class="row"><b>Despliegue de demostración en AWS de una plataforma web para notarías</b><span class="date">Oct. 2026</span></div>
+<div class="small"><b>Stack:</b> EC2, EBS, VPC, S3, Systems Manager, IAM, Budgets, Docker Compose, Nginx, Cloudflare.</div>
+<ul>
+<li>Monté la infraestructura de la demo en una instancia EC2 (Amazon Linux 2023, us-east-2) con Docker Compose (app, PostgreSQL, Nginx y GoTrue), volumen EBS cifrado y dos buckets S3 privados.</li>
+<li>Cerré la superficie de red: Security Groups solo a los puertos 80 y 443 desde IPs de Cloudflare (SSL Full strict), sin SSH; administración con Session Manager, secretos en Parameter Store, rol IAM dedicado y alertas de costo con AWS Budgets.</li>
+</ul>
+
+<h2>Educación y certificaciones</h2>
+<div class="row"><b>Ingeniería en Redes, Universidad Autónoma del Estado de Quintana Roo (UAQROO)</b><span class="date">2022 – 2026 · Egresado, título en trámite</span></div>
+<p><b>Cisco Certified Network Associate (CCNA)</b> — Vigente | Cisco ID: CSCO15055190</p>
+<p><b>Oracle Cloud Infrastructure AI Foundations Associate</b> | <b>Idiomas:</b> Español (nativo); Inglés B2</p>
+</body></html>
