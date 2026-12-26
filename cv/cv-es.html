@@ -32,18 +32,18 @@
 </ul>
 
 <h2>Proyectos</h2>
+<div class="row"><b>Sistema de gestión de gimnasio (open source)</b><span class="date">Feb. 2025 – Actualidad</span></div>
+<div class="small"><b>Stack:</b> C#, .NET Framework 4.8, WPF, SQL Server, SDK DigitalPersona, GitHub Actions. <b>Caso, demo y repo:</b> <a href="https://angelrodit.com/work/gym/?lang=es">angelrodit.com/work/gym</a></div>
+<ul>
+<li>Sistema de escritorio para membresías, cobranza y control de accesos, desarrollado junto con un gimnasio para reemplazar su libreta: identificación biométrica 1:N (DigitalPersona U.are.U 4500) con caché en memoria y cobranza atómica con bloqueo de fila.</li>
+<li>Lo preparo para su piloto en recepción: cuentas de operador con auditoría, reintentos de cobro que no duplican el cargo y respaldos verificados. Escribí la base a mano y la optimizo con un flujo multiagente: revisión del diff y CI en Windows por PR.</li>
+</ul>
 <div class="row"><b>TechCards SRS</b><span class="date">Nov. 2026 – Actualidad</span></div>
 <div class="small"><b>Stack:</b> Python, FastAPI, SQLAlchemy 2, Alembic, PostgreSQL, Docker, GitHub Actions. <b>Repo:</b> <a href="https://github.com/AngelRodIT/techcards-srs">github.com/AngelRodIT/techcards-srs</a></div>
 <ul>
 <li>Diseñé una API REST de repaso espaciado (SM-2) para practicar inglés técnico de entrevistas: el usuario consulta sus tarjetas pendientes, registra su calificación y el algoritmo reprograma el siguiente repaso (54 endpoints, 7 tablas, 9 migraciones).</li>
 <li>173 pruebas pytest en CI sobre SQLite y PostgreSQL, con verificación de migraciones (alembic check) y build de la imagen Docker.</li>
 <li>Desarrollo asistido por agentes de IA con un flujo que diseñé: encargos acotados, gate local (ruff, pytest, alembic), revisión independiente del diff exacto y CI en cada PR; yo definí los criterios de aceptación y aprobé cada cambio.</li>
-</ul>
-<div class="row"><b>Sistema de gestión de gimnasio (open source)</b><span class="date">Feb. 2025 – Actualidad</span></div>
-<div class="small"><b>Stack:</b> C#, .NET Framework 4.8, WPF, SQL Server, SDK DigitalPersona, GitHub Actions. <b>Caso, demo y repo:</b> <a href="https://angelrodit.com/work/gym/?lang=es">angelrodit.com/work/gym</a></div>
-<ul>
-<li>Sistema de escritorio para membresías, cobranza y control de accesos, desarrollado junto con un gimnasio para reemplazar su libreta: identificación biométrica 1:N (DigitalPersona U.are.U 4500) con caché en memoria y cobranza atómica con bloqueo de fila.</li>
-<li>Lo preparo para su piloto en recepción: cuentas de operador con auditoría, reintentos de cobro que no duplican el cargo y respaldos verificados. Escribí la base a mano y la optimizo con un flujo multiagente: revisión del diff y CI en Windows por PR.</li>
 </ul>
 <div class="row"><b>Despliegue de demostración en AWS de una plataforma web para notarías</b><span class="date">Oct. 2026</span></div>
 <div class="small"><b>Stack:</b> EC2, EBS, VPC, S3, Systems Manager, IAM, Budgets, Docker Compose, Nginx, Cloudflare.</div>

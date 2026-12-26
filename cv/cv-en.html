@@ -32,18 +32,18 @@
 </ul>
 
 <h2>Projects</h2>
+<div class="row"><b>Gym management system (open source)</b><span class="date">Feb 2025 – Present</span></div>
+<div class="small"><b>Stack:</b> C#, .NET Framework 4.8, WPF, SQL Server, DigitalPersona SDK, GitHub Actions. <b>Case, demo, and repo:</b> <a href="https://angelrodit.com/work/gym/">angelrodit.com/work/gym</a></div>
+<ul>
+<li>Desktop system for memberships, billing, and access control, built with a gym to replace its paper notebook: 1:N biometric identification (DigitalPersona U.are.U 4500) with an in-memory template cache, and atomic billing with row locking.</li>
+<li>Preparing it for its front-desk pilot: operator accounts with an audit trail, payment retries that never charge twice, and verified backups. I wrote the base by hand and optimize it with a multi-agent workflow, with diff review and Windows CI on every PR.</li>
+</ul>
 <div class="row"><b>TechCards SRS</b><span class="date">Nov 2026 – Present</span></div>
 <div class="small"><b>Stack:</b> Python, FastAPI, SQLAlchemy 2, Alembic, PostgreSQL, Docker, GitHub Actions. <b>Repo:</b> <a href="https://github.com/AngelRodIT/techcards-srs">github.com/AngelRodIT/techcards-srs</a></div>
 <ul>
 <li>Designed a spaced-repetition (SM-2) REST API for practicing technical English for interviews: users fetch a deck's due cards, submit a grade, and the algorithm schedules the next review (54 endpoints, 7 tables, 9 migrations).</li>
 <li>173 pytest tests in CI on SQLite and PostgreSQL, with migration verification (alembic check) and a Docker image build.</li>
 <li>AI-agent-assisted development with a workflow I designed: scoped tasks, a local gate (ruff, pytest, alembic), independent review of the exact diff, and CI on every PR; I defined the acceptance criteria and approved every change.</li>
-</ul>
-<div class="row"><b>Gym management system (open source)</b><span class="date">Feb 2025 – Present</span></div>
-<div class="small"><b>Stack:</b> C#, .NET Framework 4.8, WPF, SQL Server, DigitalPersona SDK, GitHub Actions. <b>Case, demo, and repo:</b> <a href="https://angelrodit.com/work/gym/">angelrodit.com/work/gym</a></div>
-<ul>
-<li>Desktop system for memberships, billing, and access control, built with a gym to replace its paper notebook: 1:N biometric identification (DigitalPersona U.are.U 4500) with an in-memory template cache, and atomic billing with row locking.</li>
-<li>Preparing it for its front-desk pilot: operator accounts with an audit trail, payment retries that never charge twice, and verified backups. I wrote the base by hand and optimize it with a multi-agent workflow, with diff review and Windows CI on every PR.</li>
 </ul>
 <div class="row"><b>AWS demo deployment of a web platform for notary offices</b><span class="date">Oct 2026</span></div>
 <div class="small"><b>Stack:</b> EC2, EBS, VPC, S3, Systems Manager, IAM, Budgets, Docker Compose, Nginx, Cloudflare.</div>
